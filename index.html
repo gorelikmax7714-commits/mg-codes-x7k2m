@@ -204,7 +204,11 @@ async function unlock(pw, remember) {
   if (remember) { try { localStorage.setItem(PW_KEY, pw); } catch (e) {} }
   lockEl.hidden = true;
   appEl.hidden = false;
-  render("");
+  // ?q=<בניין> מהווידג'ט באייפון פותח את האפליקציה כבר מסוננת לבניין
+  let q = "";
+  try { q = (new URLSearchParams(location.search).get("q") || "").trim(); } catch (e) {}
+  qEl.value = q;
+  render(q);
   return true;
 }
 
